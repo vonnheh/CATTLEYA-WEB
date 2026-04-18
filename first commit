@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DormHaven — Student Living Redefined</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --purple-50: #EEEDFE;
+    --purple-100: #CECBF6;
+    --purple-200: #AFA9EC;
+    --purple-400: #7F77DD;
+    --purple-600: #534AB7;
+    --purple-800: #3C3489;
+    --purple-900: #26215C;
+    --gray-50: #F1EFE8;
+    --gray-100: #D3D1C7;
+    --gray-200: #B4B2A9;
+    --gray-400: #888780;
+    --gray-600: #5F5E5A;
+    --gray-800: #444441;
+    --gray-900: #2C2C2A;
+    --white: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--gray-900);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--gray-100);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--purple-800);
+    text-decoration: none;
+    letter-spacing: -0.03em;
+  }
+  .nav-logo span { color: var(--purple-400); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--gray-600);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--purple-600); }
+  .nav-cta {
+    background: var(--purple-800);
+    color: var(--white) !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 100px;
+    font-size: 0.875rem !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--purple-600) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 5rem;
+    background: linear-gradient(160deg, var(--purple-50) 0%, var(--white) 50%, var(--gray-50) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -10%; left: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--purple-100) 0%, transparent 70%);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -10%; right: -5%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, var(--gray-100) 0%, transparent 70%);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--purple-600);
+    background: var(--purple-50);
+    border: 0.5px solid var(--purple-200);
+    padding: 0.4rem 1.2rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 300;
+    color: var(--gray-900);
+    line-height: 1.05;
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--purple-600); }
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--gray-600);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+  .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--purple-800);
+    color: var(--white);
+    padding: 0.9rem 2.5rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--purple-600); transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: var(--gray-800);
+    padding: 0.9rem 2.5rem;
+    border-radius: 100px;
+    border: 0.5px solid var(--gray-200);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--purple-400); color: var(--purple-600); }
+  .hero-stats {
+    display: flex; gap: 3rem; justify-content: center;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 0.5px solid var(--gray-100);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--purple-800);
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--gray-400);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+  }
+
+  /* SECTION BASE */
+  section { padding: 6rem 4rem; }
+  .section-tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--purple-600);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    color: var(--gray-900);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--purple-600); }
+  .section-subtitle {
+    font-size: 1rem;
+    color: var(--gray-600);
+    font-weight: 300;
+    max-width: 500px;
+    line-height: 1.8;
+  }
+
+  /* ROOMS SECTION */
+  .rooms-section { background: var(--gray-50); }
+  .rooms-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 3rem;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .room-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 0.5px solid var(--gray-100);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .room-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(83,74,183,0.1);
+  }
+  .room-img {
+    width: 100%; height: 220px; object-fit: cover;
+    display: block;
+    background: var(--purple-50);
+  }
+  .room-img-placeholder {
+    width: 100%; height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    background: linear-gradient(135deg, var(--purple-50) 0%, var(--gray-50) 100%);
+  }
+  .room-body { padding: 1.5rem; }
+  .room-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    margin-bottom: 0.75rem;
+  }
+  .badge-available { background: #EAF3DE; color: #3B6D11; }
+  .badge-limited { background: #FAEEDA; color: #854F0B; }
+  .badge-full { background: #FCEBEB; color: #A32D2D; }
+  .room-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--gray-900);
+    margin-bottom: 0.5rem;
+  }
+  .room-desc {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+  .room-features {
+    display: flex; gap: 0.75rem; flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+  }
+  .feature-tag {
+    font-size: 0.75rem;
+    color: var(--gray-600);
+    background: var(--gray-50);
+    border: 0.5px solid var(--gray-100);
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+  }
+  .room-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 0.5px solid var(--gray-50);
+    padding-top: 1rem;
+  }
+  .room-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--purple-800);
+  }
+  .room-price span { font-size: 0.85rem; font-weight: 400; color: var(--gray-400); font-family: 'DM Sans', sans-serif; }
+  .btn-reserve {
+    background: var(--purple-800);
+    color: var(--white);
+    border: none;
+    padding: 0.6rem 1.25rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-reserve:hover { background: var(--purple-600); }
+  .btn-reserve.disabled {
+    background: var(--gray-100);
+    color: var(--gray-400);
+    cursor: not-allowed;
+  }
+
+  /* POLICY */
+  .policy-section { background: var(--white); }
+  .policy-header { text-align: center; margin-bottom: 3.5rem; }
+  .policy-header .section-subtitle { margin: 0 auto; }
+  .policy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .policy-card {
+    border: 0.5px solid var(--gray-100);
+    border-radius: 16px;
+    padding: 2rem;
+    background: var(--white);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .policy-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(83,74,183,0.08);
+  }
+  .policy-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--purple-50);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1.25rem;
+  }
+  .policy-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--gray-900);
+    margin-bottom: 0.75rem;
+  }
+  .policy-list { list-style: none; }
+  .policy-list li {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+    padding: 0.45rem 0;
+    font-weight: 300;
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    border-bottom: 0.5px solid var(--gray-50);
+    line-height: 1.5;
+  }
+  .policy-list li:last-child { border-bottom: none; }
+  .policy-list li::before {
+    content: '—';
+    color: var(--purple-400);
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .policy-notice {
+    margin-top: 3rem;
+    background: var(--purple-50);
+    border: 0.5px solid var(--purple-100);
+    border-radius: 14px;
+    padding: 1.5rem 2rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    max-width: 1100px;
+    margin-left: auto; margin-right: auto;
+  }
+  .policy-notice-icon { font-size: 1.25rem; flex-shrink: 0; margin-top: 2px; }
+  .policy-notice p {
+    font-size: 0.875rem;
+    color: var(--purple-800);
+    font-weight: 400;
+    line-height: 1.7;
+  }
+  .policy-notice strong { font-weight: 500; }
+
+  /* RESERVATION */
+  .reservation-section {
+    background: linear-gradient(135deg, var(--purple-900) 0%, var(--gray-900) 100%);
+    padding: 6rem 4rem;
+  }
+  .reservation-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .reservation-info .section-tag { color: var(--purple-200); }
+  .reservation-info .section-title { color: var(--white); }
+  .reservation-info .section-subtitle { color: var(--gray-200); }
+  .reservation-steps { margin-top: 2.5rem; }
+  .step {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--purple-400);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-text h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 0.1rem;
+  }
+  .step-text p { font-size: 0.8rem; color: var(--gray-400); font-weight: 300; }
+  .reservation-form {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+  }
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--gray-900);
+    margin-bottom: 0.25rem;
+  }
+  .form-subtitle {
+    font-size: 0.85rem;
+    color: var(--gray-400);
+    margin-bottom: 1.75rem;
+    font-weight: 300;
+  }
+  .form-group { margin-bottom: 1.1rem; }
+  .form-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    margin-bottom: 0.4rem;
+  }
+  .form-input, .form-select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 0.5px solid var(--gray-100);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--gray-900);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-input:focus, .form-select:focus { border-color: var(--purple-400); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    width: 100%;
+    background: var(--purple-800);
+    color: var(--white);
+    border: none;
+    padding: 1rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .form-submit:hover { background: var(--purple-600); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--gray-900);
+    color: var(--gray-400);
+    padding: 2.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    font-weight: 500;
+  }
+  footer p { font-size: 0.8rem; font-weight: 300; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(38,33,92,0.55);
+    backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 460px; width: 90%;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 1.25rem; right: 1.25rem;
+    background: var(--gray-50); border: none;
+    width: 28px; height: 28px; border-radius: 50%;
+    cursor: pointer; font-size: 1rem; color: var(--gray-600);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-room-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 500;
+    color: var(--gray-900); margin-bottom: 0.25rem;
+  }
+  .modal-room-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--purple-600);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-badge, .hero h1, .hero-subtitle, .hero-buttons, .hero-stats {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero h1 { animation-delay: 0.1s; }
+  .hero-subtitle { animation-delay: 0.2s; }
+  .hero-buttons { animation-delay: 0.3s; }
+  .hero-stats { animation-delay: 0.4s; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .reservation-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Dorm<span>Haven</span></a>
+  <ul class="nav-links">
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#policy">Policies</a></li>
+    <li><a href="#reserve">Reserve</a></li>
+    <li><a href="#reserve" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div style="position:relative;z-index:1;">
+    <div class="hero-badge">✦ Student Living Redefined</div>
+    <h1>Your Perfect <em>Home</em> Away from Home</h1>
+    <p class="hero-subtitle">DormHaven offers thoughtfully designed rooms for students — comfortable, affordable, and fully managed.</p>
+    <div class="hero-buttons">
+      <a href="#rooms" class="btn-primary">View Available Rooms</a>
+      <a href="#reserve" class="btn-secondary">Reserve a Room</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">48</div>
+        <div class="stat-label">Total Rooms</div>
+      </div>
+      <div style="width:0.5px;background:var(--gray-100);"></div>
+      <div>
+        <div class="stat-num">12</div>
+        <div class="stat-label">Available Now</div>
+      </div>
+      <div style="width:0.5px;background:var(--gray-100);"></div>
+      <div>
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms-section" id="rooms">
+  <div class="rooms-header">
+    <div>
+      <div class="section-tag">✦ Available Rooms</div>
+      <h2 class="section-title">Find Your <em>Perfect</em> Space</h2>
+      <p class="section-subtitle">Browse our curated selection of student rooms, each designed for comfort and productivity.</p>
+    </div>
+  </div>
+
+  <div class="rooms-grid">
+
+    <!-- Room 1 -->
+    <div class="room-card">
+      <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&q=80" alt="Standard Single Room" class="room-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="room-img-placeholder" style="display:none;">🛏️</div>
+      <div class="room-body">
+        <span class="room-badge badge-available">Available</span>
+        <div class="room-name">Standard Single</div>
+        <p class="room-desc">A cozy private room ideal for focused students. Includes a study desk, wardrobe, and natural lighting.</p>
+        <div class="room-features">
+          <span class="feature-tag">Private Bath</span>
+          <span class="feature-tag">Wi-Fi</span>
+          <span class="feature-tag">Study Desk</span>
+          <span class="feature-tag">AC</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">₱3,500 <span>/ month</span></div>
+          <a href="#reserve" class="btn-reserve" onclick="prefillRoom('Standard Single', '₱3,500')">Reserve</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 2 -->
+    <div class="room-card">
+      <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" alt="Deluxe Single Room" class="room-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="room-img-placeholder" style="display:none;">🛏️</div>
+      <div class="room-body">
+        <span class="room-badge badge-available">Available</span>
+        <div class="room-name">Deluxe Single</div>
+        <p class="room-desc">An upgraded single room with a wider space, premium furniture, and a beautiful view of the campus.</p>
+        <div class="room-features">
+          <span class="feature-tag">Private Bath</span>
+          <span class="feature-tag">Wi-Fi</span>
+          <span class="feature-tag">Mini-fridge</span>
+          <span class="feature-tag">AC</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">₱5,000 <span>/ month</span></div>
+          <a href="#reserve" class="btn-reserve" onclick="prefillRoom('Deluxe Single', '₱5,000')">Reserve</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 3 -->
+    <div class="room-card">
+      <img src="https://images.unsplash.com/photo-1586105251261-72a756497a11?w=600&q=80" alt="Shared Double Room" class="room-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="room-img-placeholder" style="display:none;">🛏️</div>
+      <div class="room-body">
+        <span class="room-badge badge-limited">2 Slots Left</span>
+        <div class="room-name">Shared Double</div>
+        <p class="room-desc">A thoughtfully arranged shared room for two students with individual study stations and storage.</p>
+        <div class="room-features">
+          <span class="feature-tag">Shared Bath</span>
+          <span class="feature-tag">Wi-Fi</span>
+          <span class="feature-tag">2 Desks</span>
+          <span class="feature-tag">Fan</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">₱2,200 <span>/ month</span></div>
+          <a href="#reserve" class="btn-reserve" onclick="prefillRoom('Shared Double', '₱2,200')">Reserve</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 4 -->
+    <div class="room-card">
+      <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=80" alt="Premium Suite" class="room-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="room-img-placeholder" style="display:none;">🏠</div>
+      <div class="room-body">
+        <span class="room-badge badge-available">Available</span>
+        <div class="room-name">Premium Suite</div>
+        <p class="room-desc">Our finest room offering — a suite-style setup with a lounge area, private bath, and premium amenities.</p>
+        <div class="room-features">
+          <span class="feature-tag">En-suite Bath</span>
+          <span class="feature-tag">Wi-Fi</span>
+          <span class="feature-tag">Lounge Area</span>
+          <span class="feature-tag">Smart TV</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">₱8,500 <span>/ month</span></div>
+          <a href="#reserve" class="btn-reserve" onclick="prefillRoom('Premium Suite', '₱8,500')">Reserve</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 5 -->
+    <div class="room-card">
+      <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80" alt="Economy Bunk" class="room-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="room-img-placeholder" style="display:none;">🛏️</div>
+      <div class="room-body">
+        <span class="room-badge badge-available">Available</span>
+        <div class="room-name">Economy Bunk</div>
+        <p class="room-desc">Budget-friendly bunk-bed rooms shared with 3 other students. Perfect for those prioritizing savings.</p>
+        <div class="room-features">
+          <span class="feature-tag">Shared Bath</span>
+          <span class="feature-tag">Wi-Fi</span>
+          <span class="feature-tag">Locker</span>
+          <span class="feature-tag">Fan</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">₱1,500 <span>/ month</span></div>
+          <a href="#reserve" class="btn-reserve" onclick="prefillRoom('Economy Bunk', '₱1,500')">Reserve</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room 6 -->
+    <div class="room-card">
+      <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&q=80" alt="Studio Room" class="room-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="room-img-placeholder" style="display:none;">🏡</div>
+      <div class="room-body">
+        <span class="room-badge badge-full">Fully Booked</span>
+        <div class="room-name">Studio Room</div>
+        <p class="room-desc">A self-contained studio with a kitchenette — ideal for postgraduate students seeking independence.</p>
+        <div class="room-features">
+          <span class="feature-tag">Private Bath</span>
+          <span class="feature-tag">Wi-Fi</span>
+          <span class="feature-tag">Kitchenette</span>
+          <span class="feature-tag">AC</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">₱7,000 <span>/ month</span></div>
+          <button class="btn-reserve disabled" disabled>Fully Booked</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- POLICY -->
+<section class="policy-section" id="policy">
+  <div class="policy-header">
+    <div class="section-tag">✦ Dormitory Policies</div>
+    <h2 class="section-title">Rules & <em>Guidelines</em></h2>
+    <p class="section-subtitle">To ensure a safe, respectful, and comfortable environment for all residents, please read and follow these policies.</p>
+  </div>
+
+  <div class="policy-grid">
+
+    <div class="policy-card">
+      <div class="policy-icon">🕐</div>
+      <div class="policy-title">Curfew & Entry</div>
+      <ul class="policy-list">
+        <li>Curfew is strictly at 10:00 PM on weekdays and 11:00 PM on weekends.</li>
+        <li>All residents must log in and out at the guard desk.</li>
+        <li>Residents arriving after curfew must notify management in advance.</li>
+        <li>Overnight stays outside the dorm require written approval.</li>
+      </ul>
+    </div>
+
+    <div class="policy-card">
+      <div class="policy-icon">👥</div>
+      <div class="policy-title">Visitors Policy</div>
+      <ul class="policy-list">
+        <li>Visitors are only allowed in the common area — not inside rooms.</li>
+        <li>Visiting hours are from 8:00 AM to 8:00 PM only.</li>
+        <li>All visitors must sign in at the front desk and present a valid ID.</li>
+        <li>Overnight visitors are strictly prohibited.</li>
+      </ul>
+    </div>
+
+    <div class="policy-card">
+      <div class="policy-icon">🔇</div>
+      <div class="policy-title">Noise & Conduct</div>
+      <ul class="policy-list">
+        <li>Quiet hours are observed from 10:00 PM to 6:00 AM daily.</li>
+        <li>Music and media must be played at a respectful volume at all times.</li>
+        <li>Disruptive behavior, fighting, or harassment will result in dismissal.</li>
+        <li>Common areas must be kept clean after use.</li>
+      </ul>
+    </div>
+
+    <div class="policy-card">
+      <div class="policy-icon">🧹</div>
+      <div class="policy-title">Cleanliness & Upkeep</div>
+      <ul class="policy-list">
+        <li>Residents are responsible for keeping their rooms clean and orderly.</li>
+        <li>General cleaning schedule is posted on the bulletin board each week.</li>
+        <li>Trash must be disposed of in designated bins only.</li>
+        <li>Damage to dormitory property will be charged to the resident.</li>
+      </ul>
+    </div>
+
+    <div class="policy-card">
+      <div class="policy-icon">🚫</div>
+      <div class="policy-title">Prohibited Items</div>
+      <ul class="policy-list">
+        <li>Alcohol, illegal drugs, and any prohibited substances are strictly banned.</li>
+        <li>Cooking inside rooms is not allowed — use the shared kitchen only.</li>
+        <li>Pets of any kind are not permitted inside the dormitory.</li>
+        <li>Possession of weapons or dangerous items is grounds for immediate dismissal.</li>
+      </ul>
+    </div>
+
+    <div class="policy-card">
+      <div class="policy-icon">💳</div>
+      <div class="policy-title">Payment & Fees</div>
+      <ul class="policy-list">
+        <li>Monthly rent is due on or before the 5th of each month.</li>
+        <li>A late payment fee of 5% is charged after the due date.</li>
+        <li>One month advance and one month deposit are required upon move-in.</li>
+        <li>Deposits are refundable upon proper check-out with no damages.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="policy-notice" style="margin-top:2rem;">
+    <div class="policy-notice-icon">📋</div>
+    <p><strong>Important:</strong> All residents are required to sign the Dormitory Agreement Form upon move-in, acknowledging that they have read and agree to abide by all policies stated above. Violations may result in warnings, fines, or dismissal from the dormitory.</p>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation-section" id="reserve">
+  <div class="reservation-inner">
+    <div class="reservation-info">
+      <div class="section-tag">✦ Room Reservation</div>
+      <h2 class="section-title">Reserve Your <em>Room</em> Today</h2>
+      <p class="section-subtitle">Fill out the form and our team will confirm your reservation within 24 hours.</p>
+      <div class="reservation-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <h4>Fill in the Form</h4>
+            <p>Provide your details and preferred room type.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <h4>Await Confirmation</h4>
+            <p>We'll email you within 24 hours to confirm availability.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <h4>Complete Payment</h4>
+            <p>Pay the deposit to officially secure your spot.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">
+            <h4>Move In!</h4>
+            <p>Collect your keys on your preferred check-in date.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reservation-form">
+      <div class="form-title">Book a Room</div>
+      <div class="form-subtitle">All fields are required</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" placeholder="Maria"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" placeholder="Santos"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="maria@school.edu.ph"/>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Student ID</label>
+        <input type="text" class="form-input" placeholder="2024-00001" id="student-id"/>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Room Type</label>
+        <select class="form-select" id="room-type-select">
+          <option value="">Select a room type</option>
+          <option>Standard Single — ₱3,500/mo</option>
+          <option>Deluxe Single — ₱5,000/mo</option>
+          <option>Shared Double — ₱2,200/mo</option>
+          <option>Premium Suite — ₱8,500/mo</option>
+          <option>Economy Bunk — ₱1,500/mo</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Check-in Date</label>
+          <input type="date" class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Stay Duration</label>
+          <select class="form-select">
+            <option>1 month</option>
+            <option>3 months</option>
+            <option selected>6 months (Semester)</option>
+            <option>12 months (Annual)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Special Requests (Optional)</label>
+        <input type="text" class="form-input" placeholder="e.g. ground floor preference, quiet room"/>
+      </div>
+
+      <button class="form-submit" onclick="submitForm()">Submit Reservation →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">DormHaven</div>
+  <p>© 2025 DormHaven. School Project — Dormitory Management System.</p>
+  <p style="font-size:0.75rem;">Built with care for student comfort.</p>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div style="font-size:2.5rem;margin-bottom:1rem;">🎉</div>
+    <div class="modal-room-name">Reservation Submitted!</div>
+    <div class="modal-room-price" id="modal-room-info"></div>
+    <p style="font-size:0.875rem;color:var(--gray-600);font-weight:300;line-height:1.7;margin-bottom:1.5rem;">
+      Thank you! Your reservation request has been received. Our team will contact you within 24 hours to confirm availability and guide you through the next steps.
+    </p>
+    <button class="btn-reserve" style="border:none;cursor:pointer;padding:0.8rem 2rem;font-size:0.9rem;" onclick="closeModal()">Got it, thanks!</button>
+  </div>
+</div>
+
+<script>
+  function prefillRoom(name, price) {
+    const sel = document.getElementById('room-type-select');
+    for (let opt of sel.options) {
+      if (opt.text.includes(name)) { sel.value = opt.value; break; }
+    }
+  }
+
+  function submitForm() {
+    const roomSel = document.getElementById('room-type-select');
+    const roomText = roomSel.options[roomSel.selectedIndex]?.text || 'Selected Room';
+    document.getElementById('modal-room-info').textContent = roomText;
+    document.getElementById('success-modal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('success-modal').classList.remove('open');
+  }
+
+  document.getElementById('success-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
+</html>
